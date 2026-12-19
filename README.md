@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./public/icons/schoolbypass-wordmark.png" alt="SB" width="120" />
+  <img src="./public/icons/schoolbypass-wordmark.png" alt="SB" width="300" />
 </p>
 
 # SB
