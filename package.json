@@ -1,0 +1,25 @@
+{
+  "name": "orbit-proxy-home",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@mercuryworkshop/bare-mux": "^2.1.8",
+    "@mercuryworkshop/epoxy-transport": "2.1.29",
+    "@mercuryworkshop/proxy-bootstrap": "0.0.5",
+    "@mercuryworkshop/wisp-js": "0.5.4",
+    "@titaniumnetwork-dev/ultraviolet": "^3.2.10",
+    "express": "^5.2.1",
+    "sortablejs": "^1.15.6"
+  },
+  "overrides": {
+    "tar": "^8.0.2"
+  }
+}

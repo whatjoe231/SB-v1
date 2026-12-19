@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0b0b0c" />
+    <title>SchoolBypass</title>
+    <link rel="icon" type="image/png" href="/icons/schoolbypass-mark.png" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/sortablejs/Sortable.min.js" defer></script>
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="browser-chrome">
+        <div class="tab-strip">
+          <div id="browser-tabs" class="browser-tabs" role="tablist" aria-label="Browser tabs"></div>
+          <button id="new-tab" class="new-tab-button" type="button" aria-label="New tab">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
+          </button>
+        </div>
+        <form id="browser-address-form" class="browser-toolbar">
+          <button id="history-back" class="chrome-button" type="button" aria-label="Go back" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>
+          </button>
+          <button id="history-forward" class="chrome-button" type="button" aria-label="Go forward" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+          </button>
+          <button id="page-reload" class="chrome-button" type="button" aria-label="Reload page">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"></path><path d="M21 3v5h-5"></path></svg>
+          </button>
+          <label class="sr-only" for="browser-address">Search or enter address</label>
+          <input id="browser-address" class="browser-address" type="text" placeholder="Search DuckDuckGo or enter a website address" autocomplete="off" spellcheck="false" />
+          <button id="history-open" class="chrome-button" type="button" aria-label="Browsing history" title="Browsing history">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path><path d="M12 7v5l4 2"></path></svg>
+          </button>
+          <button id="bookmarks-open" class="chrome-button" type="button" aria-label="Bookmarks" title="Bookmarks">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"></path></svg>
+          </button>
+          <button id="home-nav" class="chrome-button" type="button" aria-label="Home">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
+          </button>
+          <button id="toggle-tabs" class="chrome-button" type="button" aria-label="Collapse browser toolbar" aria-expanded="true" title="Collapse browser toolbar">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+          </button>
+          <button id="settings-nav" class="chrome-button" type="button" aria-label="Settings">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7h-9"></path><path d="M14 17H5"></path><circle cx="17" cy="17" r="3"></circle><circle cx="7" cy="7" r="3"></circle></svg>
+          </button>
+        </form>
+        <div id="browser-loading" class="browser-loading" role="status" aria-live="polite" hidden>
+          <span class="sr-only">Loading page</span>
+        </div>
+      </header>
+
+      <main>
+        <div id="home-content">
+          <section class="hero" aria-labelledby="headline">
+            <div class="wordmark">
+              <img id="headline" class="brand-wordmark" src="/icons/schoolbypass-wordmark.png" alt="SchoolBypass" />
+            </div>
+
+            <form id="browse-form" class="search-form">
+              <label class="sr-only" for="address">Search or enter a website address</label>
+              <details id="home-search-engine-picker" class="home-search-engine-picker">
+                <summary id="home-search-engine-current" aria-label="Search engine: DuckDuckGo" title="Search engine: DuckDuckGo">
+                  <img id="home-search-engine-icon" src="/icons/duckduckgo.svg" alt="" />
+                  <span class="sr-only">Choose search engine</span>
+                </summary>
+                <div class="home-search-engine-menu" role="listbox" aria-label="Search engine">
+                  <button class="home-search-engine-option" type="button" role="option" data-search-engine="duckduckgo">
+                    <img src="/icons/duckduckgo.svg" alt="" /><span>DuckDuckGo</span>
+                  </button>
+                  <button class="home-search-engine-option" type="button" role="option" data-search-engine="google">
+                    <img src="/icons/google.svg" alt="" /><span>Google</span>
+                  </button>
+                  <button class="home-search-engine-option" type="button" role="option" data-search-engine="bing">
+                    <img src="/icons/bing.ico" alt="" /><span>Bing</span>
+                  </button>
+                  <button class="home-search-engine-option" type="button" role="option" data-search-engine="brave">
+                    <img src="/icons/brave.svg" alt="" /><span>Brave Search</span>
+                  </button>
+                  <button class="home-search-engine-option" type="button" role="option" data-search-engine="ecosia">
+                    <img src="/icons/ecosia.svg" alt="" /><span>Ecosia</span>
+                  </button>
+                  <button class="home-search-engine-option" type="button" role="option" data-search-engine="startpage">
+                    <img src="/icons/startpage.svg" alt="" /><span>Startpage</span>
+                  </button>
+                  <button class="home-search-engine-option" type="button" role="option" data-search-engine="qwant">
+                    <img src="/icons/qwant.svg" alt="" /><span>Qwant</span>
+                  </button>
+                  <button class="home-search-engine-option" type="button" role="option" data-search-engine="mojeek">
+                    <img src="/icons/mojeek.svg" alt="" /><span>Mojeek</span>
+                  </button>
+                </div>
+              </details>
+              <input
+                id="address"
+                name="address"
+                type="text"
+                placeholder="Search DuckDuckGo or enter a website address"
+                autocomplete="off"
+                spellcheck="false"
+                required
+              />
+              <button type="submit" class="go-button" aria-label="Search">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <path d="m21 21-4.3-4.3"></path>
+                </svg>
+              </button>
+            </form>
+            <p id="message" class="message" role="alert" hidden></p>
+          </section>
+
+          <section class="shortcuts" aria-label="Shortcuts">
+            <div class="shortcut-grid"></div>
+          </section>
+        </div>
+
+        <section id="settings-page" class="settings-page" aria-label="Settings" hidden>
+          <aside class="settings-sidebar">
+            <label class="filter-box">
+              <span class="sr-only">Filter settings</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.3-4.3"></path>
+              </svg>
+              <input id="settings-filter" type="search" placeholder="Filter settings" />
+            </label>
+            <nav class="settings-categories" aria-label="Settings sections">
+              <button class="setting-category" type="button" data-category="appearance" aria-pressed="true">
+                Appearance
+              </button>
+              <button class="setting-category" type="button" data-category="browsing" aria-pressed="false">
+                Browsing
+              </button>
+            </nav>
+          </aside>
+
+          <div class="settings-content">
+            <h1 id="settings-title">Appearance</h1>
+            <section id="appearance-settings" class="setting-panel">
+              <div class="setting-row">
+                <div class="setting-copy">
+                  <h2>Background</h2>
+                  <p>Choose a flat background pattern.</p>
+                </div>
+                <select id="setting-background" aria-label="Background pattern">
+                  <option value="lines">Lines</option>
+                  <option value="dots">Dots</option>
+                  <option value="grid">Grid</option>
+                </select>
+              </div>
+              <div class="setting-row">
+                <div class="setting-copy">
+                  <h2>Show shortcuts</h2>
+                  <p>Show shortcut icons on the home page.</p>
+                </div>
+                <label class="toggle">
+                  <input id="setting-shortcuts" type="checkbox" checked />
+                  <span aria-hidden="true"></span>
+                </label>
+              </div>
+              <div class="setting-row">
+                <div class="setting-copy">
+                  <h2>Shortcut backup</h2>
+                  <p>Export shortcuts or import them from a JSON backup.</p>
+                  <p id="shortcut-data-message" class="setting-feedback" role="status" hidden></p>
+                </div>
+                <div class="setting-actions">
+                  <button id="export-shortcuts" class="setting-action secondary" type="button">Export</button>
+                  <button id="import-shortcuts" class="setting-action secondary" type="button">Import</button>
+                  <input id="shortcut-import-file" type="file" accept=".json,application/json" hidden />
+                </div>
+              </div>
+              <div class="setting-row">
+                <div class="setting-copy">
+                  <h2>Clear browsing data</h2>
+                  <p>Remove history and bookmarks. Shortcuts and preferences are kept.</p>
+                  <p id="clear-data-message" class="setting-feedback" role="status" hidden></p>
+                </div>
+                <button id="clear-browsing-data" class="setting-action secondary" type="button">Clear data</button>
+              </div>
+            </section>
+
+            <section id="browsing-settings" class="setting-panel" hidden>
+              <div class="setting-row">
+                <div class="setting-copy">
+                  <h2>Search engine</h2>
+                  <p>Choose where search terms are sent.</p>
+                </div>
+                <select id="setting-search-engine" aria-label="Search engine">
+                  <option value="duckduckgo">DuckDuckGo</option>
+                  <option value="google">Google</option>
+                  <option value="bing">Bing</option>
+                  <option value="brave">Brave Search</option>
+                  <option value="ecosia">Ecosia</option>
+                  <option value="startpage">Startpage</option>
+                  <option value="qwant">Qwant</option>
+                  <option value="mojeek">Mojeek</option>
+                </select>
+              </div>
+              <div class="setting-row">
+                <div class="setting-copy">
+                  <h2>Proxy engine</h2>
+                  <p>Choose one engine or allow automatic fallback.</p>
+                </div>
+                <select id="setting-proxy-engine" aria-label="Proxy engine">
+                  <option value="scramjet">Scramjet</option>
+                  <option value="uv">Ultraviolet</option>
+                  <option value="auto">Automatic</option>
+                </select>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <dialog id="shortcut-dialog" class="shortcut-dialog">
+          <div class="dialog-heading">
+            <h2 id="shortcut-dialog-title">Add shortcut</h2>
+            <button id="close-shortcut" class="dialog-close" type="button" aria-label="Close">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+            </button>
+          </div>
+          <form id="shortcut-form" class="shortcut-form">
+            <label>
+              <span>Name</span>
+              <input id="shortcut-name" name="name" maxlength="36" placeholder="e.g. Google" required />
+            </label>
+            <label>
+              <span>Website address</span>
+              <input id="shortcut-url" name="url" placeholder="example.com" required />
+            </label>
+            <div class="shortcut-form-actions">
+              <button id="cancel-shortcut" class="setting-action secondary" type="button">Cancel</button>
+              <button class="setting-action" type="submit">Save shortcut</button>
+            </div>
+            <p id="shortcut-error" class="shortcut-error" role="alert" hidden></p>
+          </form>
+          <details id="hidden-shortcuts" class="hidden-shortcuts" hidden>
+            <summary id="hidden-shortcuts-summary">Hidden shortcuts</summary>
+            <div id="hidden-shortcut-list"></div>
+          </details>
+        </dialog>
+
+        <section id="browser" class="browser" aria-label="Proxied website" hidden>
+          <iframe
+            id="proxy-frame"
+            title="Proxied website"
+            referrerpolicy="no-referrer"
+            allow="fullscreen; clipboard-read; clipboard-write"
+          ></iframe>
+        </section>
+      </main>
+
+      <dialog id="history-dialog" class="history-dialog" aria-labelledby="history-title">
+        <div class="history-heading">
+          <h2 id="history-title">Browsing history</h2>
+          <button id="history-close" class="dialog-close" type="button" aria-label="Close">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+          </button>
+        </div>
+        <label class="sr-only" for="history-search">Search history</label>
+        <input id="history-search" class="library-search" type="search" placeholder="Search history" autocomplete="off" />
+        <div class="history-actions">
+          <p>Recently visited pages</p>
+          <button id="history-clear" class="setting-action secondary" type="button">Clear history</button>
+        </div>
+        <p id="history-empty" class="history-empty" hidden></p>
+        <ul id="history-list" class="history-list"></ul>
+      </dialog>
+
+      <dialog id="bookmarks-dialog" class="history-dialog" aria-labelledby="bookmarks-title">
+        <div class="history-heading">
+          <h2 id="bookmarks-title">Bookmarks</h2>
+          <button id="bookmarks-close" class="dialog-close" type="button" aria-label="Close">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+          </button>
+        </div>
+        <div class="history-actions bookmark-actions">
+          <p>Pages you saved</p>
+          <button id="bookmark-toggle" class="setting-action secondary" type="button" aria-pressed="false" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg>
+            <span>Bookmark this page</span>
+          </button>
+        </div>
+        <label class="sr-only" for="bookmarks-search">Search bookmarks</label>
+        <input id="bookmarks-search" class="library-search" type="search" placeholder="Search bookmarks" autocomplete="off" />
+        <p id="bookmarks-empty" class="history-empty" hidden></p>
+        <ul id="bookmarks-list" class="history-list"></ul>
+      </dialog>
+    </div>
+  </body>
+</html>
