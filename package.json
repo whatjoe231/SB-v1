@@ -1,9 +1,10 @@
 {
-  "name": "orbit-proxy-home",
+  "name": "schoolbypass",
   "version": "1.0.0",
   "private": true,
   "type": "module",
   "scripts": {
+    "build": "node --check server.js && node --check public/app.js",
     "start": "node server.js",
     "dev": "node --watch server.js"
   },
